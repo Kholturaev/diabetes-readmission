@@ -22,4 +22,5 @@ wheels/
 .DS_Store
 Thumbs.db
 .vscode/
-.idea/models/
+.idea/
+models/
