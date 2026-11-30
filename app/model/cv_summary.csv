@@ -1,0 +1,4 @@
+,cv_pr_auc,cv_pr_auc_std,train_pr_auc,fit_minutes,best_params,overfit_gap
+Logistic Regression,0.1631044816873662,0.0076045066436705,0.1704573546164082,0.7875762144724529,{'C': 0.1},0.007352872929042
+Random Forest,0.1729336631143377,0.0079769419592226,0.3921094413547811,10.477879599730176,"{'n_estimators': 300, 'min_samples_leaf': 20, 'max_features': 'sqrt', 'max_depth': 16}",0.2191757782404433
+XGBoost,0.176050130869675,0.0073240423484917,0.2577551591425892,6.1445809563001,"{'subsample': 0.85, 'reg_lambda': 5, 'n_estimators': 600, 'min_child_weight': 5, 'max_depth': 4, 'learning_rate': 0.02, 'gamma': 0, 'colsample_bytree': 0.5}",0.0817050282729141

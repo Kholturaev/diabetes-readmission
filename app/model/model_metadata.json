@@ -1,0 +1,341 @@
+{
+  "model_name": "XGBoost",
+  "threshold": 0.47,
+  "feature_columns": [
+    "race",
+    "gender",
+    "time_in_hospital",
+    "medical_specialty",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "max_glu_serum",
+    "A1Cresult",
+    "metformin",
+    "repaglinide",
+    "glimepiride",
+    "glipizide",
+    "glyburide",
+    "pioglitazone",
+    "rosiglitazone",
+    "insulin",
+    "change",
+    "diabetesMed",
+    "admission_type_desc",
+    "discharge_disposition_desc",
+    "admission_source_desc",
+    "diag_1_group",
+    "diag_2_group",
+    "diag_3_group",
+    "age_num",
+    "total_visits",
+    "n_meds_used",
+    "n_meds_changed"
+  ],
+  "categorical_options": {
+    "race": [
+      "AfricanAmerican",
+      "Asian",
+      "Caucasian",
+      "Hispanic",
+      "Other",
+      "Unknown"
+    ],
+    "gender": [
+      "Female",
+      "Male"
+    ],
+    "medical_specialty": [
+      "AllergyandImmunology",
+      "Anesthesiology",
+      "Anesthesiology-Pediatric",
+      "Cardiology",
+      "Cardiology-Pediatric",
+      "DCPTEAM",
+      "Dentistry",
+      "Dermatology",
+      "Emergency/Trauma",
+      "Endocrinology",
+      "Endocrinology-Metabolism",
+      "Family/GeneralPractice",
+      "Gastroenterology",
+      "Gynecology",
+      "Hematology",
+      "Hematology/Oncology",
+      "Hospitalist",
+      "InfectiousDiseases",
+      "InternalMedicine",
+      "Nephrology",
+      "Neurology",
+      "Neurophysiology",
+      "Obsterics&Gynecology-GynecologicOnco",
+      "Obstetrics",
+      "ObstetricsandGynecology",
+      "Oncology",
+      "Ophthalmology",
+      "Orthopedics",
+      "Orthopedics-Reconstructive",
+      "Osteopath",
+      "Otolaryngology",
+      "OutreachServices",
+      "Pathology",
+      "Pediatrics",
+      "Pediatrics-CriticalCare",
+      "Pediatrics-EmergencyMedicine",
+      "Pediatrics-Endocrinology",
+      "Pediatrics-Hematology-Oncology",
+      "Pediatrics-Neurology",
+      "Pediatrics-Pulmonology",
+      "Perinatology",
+      "PhysicalMedicineandRehabilitation",
+      "PhysicianNotFound",
+      "Podiatry",
+      "Proctology",
+      "Psychiatry",
+      "Psychiatry-Addictive",
+      "Psychiatry-Child/Adolescent",
+      "Psychology",
+      "Pulmonology",
+      "Radiologist",
+      "Radiology",
+      "Resident",
+      "Rheumatology",
+      "Speech",
+      "SportsMedicine",
+      "Surgeon",
+      "Surgery-Cardiovascular",
+      "Surgery-Cardiovascular/Thoracic",
+      "Surgery-Colon&Rectal",
+      "Surgery-General",
+      "Surgery-Maxillofacial",
+      "Surgery-Neuro",
+      "Surgery-Pediatric",
+      "Surgery-Plastic",
+      "Surgery-Thoracic",
+      "Surgery-Vascular",
+      "SurgicalSpecialty",
+      "Unknown",
+      "Urology"
+    ],
+    "max_glu_serum": [
+      ">200",
+      ">300",
+      "None",
+      "Norm"
+    ],
+    "A1Cresult": [
+      ">7",
+      ">8",
+      "None",
+      "Norm"
+    ],
+    "metformin": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "repaglinide": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "glimepiride": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "glipizide": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "glyburide": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "pioglitazone": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "rosiglitazone": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "insulin": [
+      "Down",
+      "No",
+      "Steady",
+      "Up"
+    ],
+    "admission_type_desc": [
+      "Elective",
+      "Emergency",
+      "Newborn",
+      "Trauma Center",
+      "Unknown",
+      "Urgent"
+    ],
+    "discharge_disposition_desc": [
+      "Admitted as an inpatient to this hospital",
+      "Discharged to home",
+      "Discharged/transferred to ICF",
+      "Discharged/transferred to SNF",
+      "Discharged/transferred to a federal health care facility.",
+      "Discharged/transferred to a long term care hospital.",
+      "Discharged/transferred to a nursing facility certified under Medicaid but not certified under Medicare.",
+      "Discharged/transferred to another rehab fac including rehab units of a hospital .",
+      "Discharged/transferred to another short term hospital",
+      "Discharged/transferred to another type of inpatient care institution",
+      "Discharged/transferred to home under care of Home IV provider",
+      "Discharged/transferred to home with home health service",
+      "Discharged/transferred within this institution to Medicare approved swing bed",
+      "Discharged/transferred/referred another institution for outpatient services",
+      "Discharged/transferred/referred to a psychiatric hospital of psychiatric distinct part unit of a hospital",
+      "Discharged/transferred/referred to this institution for outpatient services",
+      "Left AMA",
+      "Neonate discharged to another hospital for neonatal aftercare",
+      "Still patient or expected to return for outpatient services",
+      "Unknown"
+    ],
+    "admission_source_desc": [
+      "Clinic Referral",
+      "Court/Law Enforcement",
+      "Emergency Room",
+      "Extramural Birth",
+      "HMO Referral",
+      "Normal Delivery",
+      "Physician Referral",
+      "Sick Baby",
+      "Transfer from a Skilled Nursing Facility (SNF)",
+      "Transfer from a hospital",
+      "Transfer from another health care facility",
+      "Transfer from critial access hospital",
+      "Transfer from hospital inpt/same fac reslt in a sep claim",
+      "Unknown"
+    ],
+    "diag_1_group": [
+      "Circulatory",
+      "Diabetes",
+      "Digestive",
+      "Genitourinary",
+      "Injury",
+      "Missing",
+      "Musculoskeletal",
+      "Neoplasms",
+      "Other",
+      "Respiratory"
+    ],
+    "diag_2_group": [
+      "Circulatory",
+      "Diabetes",
+      "Digestive",
+      "Genitourinary",
+      "Injury",
+      "Missing",
+      "Musculoskeletal",
+      "Neoplasms",
+      "Other",
+      "Respiratory"
+    ],
+    "diag_3_group": [
+      "Circulatory",
+      "Diabetes",
+      "Digestive",
+      "Genitourinary",
+      "Injury",
+      "Missing",
+      "Musculoskeletal",
+      "Neoplasms",
+      "Other",
+      "Respiratory"
+    ]
+  },
+  "numeric_ranges": {
+    "number_outpatient": {
+      "min": 0.0,
+      "max": 36.0,
+      "median": 0.0
+    },
+    "number_emergency": {
+      "min": 0.0,
+      "max": 42.0,
+      "median": 0.0
+    },
+    "number_inpatient": {
+      "min": 0.0,
+      "max": 12.0,
+      "median": 0.0
+    },
+    "total_visits": {
+      "min": 0.0,
+      "max": 49.0,
+      "median": 0.0
+    },
+    "time_in_hospital": {
+      "min": 1.0,
+      "max": 14.0,
+      "median": 3.0
+    },
+    "num_lab_procedures": {
+      "min": 1.0,
+      "max": 132.0,
+      "median": 44.0
+    },
+    "num_procedures": {
+      "min": 0.0,
+      "max": 6.0,
+      "median": 1.0
+    },
+    "num_medications": {
+      "min": 1.0,
+      "max": 81.0,
+      "median": 14.0
+    },
+    "number_diagnoses": {
+      "min": 1.0,
+      "max": 16.0,
+      "median": 8.0
+    },
+    "age_num": {
+      "min": 5.0,
+      "max": 95.0,
+      "median": 65.0
+    },
+    "n_meds_used": {
+      "min": 0.0,
+      "max": 6.0,
+      "median": 1.0
+    },
+    "n_meds_changed": {
+      "min": 0.0,
+      "max": 4.0,
+      "median": 0.0
+    }
+  },
+  "test_metrics": {
+    "TPR (recall)": 0.6157112526539278,
+    "TNR (specificity)": 0.5905379945572535,
+    "precision": 0.12911843276936777,
+    "F1": 0.21347073978652925,
+    "F2": 0.35108958837772397,
+    "accuracy": 0.592797256097561,
+    "ROC-AUC": 0.6447271226644657,
+    "PR-AUC": 0.17996613483174884,
+    "threshold": 0.47
+  },
+  "positive_rate_train": 0.08969333169994692
+}
