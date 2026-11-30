@@ -1,0 +1,6 @@
+step,rows_after,rows_removed
+Raw data after join,101766,0
+Kept first encounter per patient,71518,30248
+Removed patients who died or went to hospice,69973,1545
+Removed invalid gender values,69970,3
+Feature engineering (rows unchanged),69970,0
